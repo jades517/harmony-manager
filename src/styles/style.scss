@@ -1,0 +1,1411 @@
+// 하모니 매니저: 남색(네이비) + 노랑(앰버) 팔레트. 훈련기록 사이트(초록)와 구분
+$navy: #24356b;
+$indigo: #4257b2;
+$amber: #f4b740;
+$amber-soft: #fff4d9;
+$lav: #eef1fb;
+$line: #e6e9f2;
+$ink: #1d2340;
+$gray: #77809a;
+$coral: #d9534f;
+$coral-soft: #fdecea;
+$mobile: 700px;
+
+@mixin card {
+  background: white;
+  border: 1px solid $line;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px #1d23400a;
+}
+
+// ── 기본 ──
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #fafafa;
+  color: $ink;
+  font-family:
+    Pretendard,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Apple SD Gothic Neo",
+    "Noto Sans KR",
+    sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none;
+}
+input,
+select,
+textarea {
+  font: inherit;
+  color: $ink;
+}
+textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+h1,
+h2,
+h3 {
+  letter-spacing: -0.5px;
+}
+.container {
+  width: min(960px, calc(100% - 40px));
+  margin: auto;
+
+  @media (max-width: $mobile) {
+    width: calc(100% - 28px);
+  }
+}
+.page {
+  padding-bottom: 20px;
+}
+footer {
+  text-align: center;
+  padding: 50px 0 40px;
+  font-size: 11px;
+  color: #a7aec2;
+  letter-spacing: 1px;
+
+  @media (max-width: $mobile) {
+    padding-bottom: 100px; // 하단 탭바 공간
+  }
+}
+
+// ── 헤더 ──
+.header {
+  background: white;
+  border-bottom: 1px solid $line;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.head {
+  height: 70px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+
+  nav {
+    display: flex;
+    gap: 4px;
+    margin-left: auto;
+
+    button {
+      padding: 10px 16px;
+      border-radius: 10px;
+      color: $gray;
+
+      &.active {
+        background: $lav;
+        color: $navy;
+        font-weight: 800;
+      }
+    }
+  }
+
+  @media (max-width: $mobile) {
+    height: 60px;
+
+    nav {
+      display: none;
+    }
+  }
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: $navy;
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  text-align: left;
+
+  small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: $gray;
+  }
+}
+.brand-icon {
+  background: $amber-soft;
+  border-radius: 12px;
+  padding: 8px;
+  font-size: 20px;
+}
+.profile {
+  display: flex;
+  align-items: center;
+  border-radius: 999px;
+  transition: background 0.25s;
+
+  // PC: 상단 메뉴가 오른쪽으로 밀어줌 / 모바일: 메뉴가 숨겨지므로 아바타가 직접 오른쪽 끝으로
+  .head nav + & {
+    margin-left: 0;
+
+    @media (max-width: $mobile) {
+      margin-left: auto;
+    }
+  }
+
+  &.open {
+    background: $lav;
+
+    .profile-info {
+      max-width: 260px;
+      opacity: 1;
+      padding: 0 8px 0 10px;
+    }
+  }
+}
+.profile-info {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  white-space: nowrap;
+  font-size: 13px;
+  color: $gray;
+  transition:
+    max-width 0.3s ease,
+    opacity 0.2s,
+    padding 0.3s ease;
+
+  b {
+    color: $navy;
+  }
+  .icon-btn {
+    margin-left: 6px;
+  }
+}
+.avatar {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: $navy;
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+
+  &.small {
+    width: 32px;
+    height: 32px;
+    font-size: 11px;
+    background: $lav;
+    color: $navy;
+
+    // 회원 목록: 아바타 색 = 상태 (배지 색과 같음)
+    &.plan-twice {
+      background: $indigo;
+      color: white;
+    }
+    &.plan-once {
+      background: #2f9bd6;
+      color: white;
+    }
+    &.resting {
+      background: #dcf3e6;
+      color: #23784b;
+    }
+    &.left {
+      background: #eceef3;
+      color: $gray;
+    }
+  }
+}
+// 직책 배지(감독·코치): 진한 남색 바탕에 노랑 글씨로 가장 눈에 띄게
+.title-badge {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 6px;
+  margin-left: 6px;
+  vertical-align: 2px;
+  background: $navy;
+  color: $amber;
+
+  &.coach {
+    background: #3a4a7e;
+    color: #ffe2a3;
+  }
+}
+// 권한 배지: 상태 배지(유효·휴식, 색 채움)와 헷갈리지 않게 테두리만 있는 작은 배지
+.role-badge {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 6px;
+  margin-left: 6px;
+  vertical-align: 2px;
+  border: 1px solid #cdd2e1;
+  background: white;
+  color: $gray;
+
+  // 운영진(회장·부회장·총무, 테두리만): 분홍. 상태 배지 색과 겹치지 않게
+  &.staff {
+    border-color: #f5b5cc;
+    background: #fff5f9;
+    color: #d6487e;
+  }
+}
+
+// ── 모바일 하단 탭바 ──
+.tabbar {
+  display: none;
+
+  @media (max-width: $mobile) {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 6;
+    background: white;
+    border-top: 1px solid $line;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+
+    button {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 0;
+      font-size: 11px;
+      color: #a3aabd;
+
+      &.active {
+        color: $navy;
+        font-weight: 800;
+
+        svg {
+          color: $indigo;
+        }
+      }
+    }
+  }
+}
+
+// ── 로그인 전 소개 ──
+.intro {
+  margin: 40px 0 24px;
+  text-align: center;
+
+  h1 {
+    font-size: 34px;
+    line-height: 1.25;
+    margin: 12px 0;
+    color: $navy;
+  }
+  p {
+    color: $gray;
+    font-size: 14px;
+  }
+}
+.auth-card {
+  max-width: 420px;
+  margin: 0 auto;
+
+  h2 {
+    margin: 0 0 4px;
+    font-size: 20px;
+  }
+}
+
+// ── 공통 ──
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  color: $indigo;
+}
+.title {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 34px 0 14px;
+
+  h2 {
+    font-size: 23px;
+    margin: 4px 0 0;
+  }
+
+  @media (max-width: $mobile) {
+    margin-top: 28px;
+
+    h2 {
+      font-size: 20px;
+    }
+  }
+}
+.sub {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: $gray;
+
+  b {
+    color: $navy;
+  }
+}
+.hint {
+  margin: 10px 2px 0;
+}
+.title-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.group-title {
+  font-size: 14px;
+  color: $navy;
+  margin: 22px 2px 8px;
+
+  small {
+    font-size: 12px;
+    font-weight: 500;
+    color: $gray;
+    margin-left: 4px;
+  }
+}
+.card {
+  @include card;
+}
+.note {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #4c5677;
+  background: $lav;
+  border-radius: 12px;
+  padding: 12px 15px;
+  margin-top: 18px;
+
+  &.warn {
+    background: $amber-soft;
+    color: #7a5a1d;
+  }
+  &.error {
+    background: $coral-soft;
+    color: #9a2f2c;
+  }
+  code {
+    font-size: 11px;
+    background: #ffffff99;
+    padding: 1px 5px;
+    border-radius: 5px;
+  }
+}
+.empty {
+  border: 1px dashed #d3d8e6;
+  border-radius: 14px;
+  padding: 22px;
+  text-align: center;
+  font-size: 13px;
+  color: #8c94aa;
+  background: white;
+}
+.tag {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 20px;
+  margin-left: 6px;
+  background: #eceef3;
+  color: $gray;
+  vertical-align: 2px;
+
+  &.link {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background: $lav;
+    color: $indigo;
+  }
+  // 상태 배지 세트 (사이트 남색·노랑 팔레트에 맞춤)
+  // 유효: 같은 인디고 계열, 주2회가 한 톤만 진하게 / 휴식: 노랑 / 탈퇴: 회색
+  &.plan-twice {
+    background: $indigo;
+    color: white;
+  }
+  &.plan-once {
+    background: #2f9bd6;
+    color: white;
+  }
+  &.resting {
+    background: #dcf3e6;
+    color: #23784b;
+  }
+  &.left {
+    background: #eceef3;
+    color: $gray;
+  }
+  // 부상: 표시용 배지, 주황
+  &.injured {
+    background: #ffe7d6;
+    color: #c2560f;
+  }
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: -4px 2px 12px;
+  font-size: 12px;
+  color: $gray;
+
+  .tag {
+    margin-left: 0;
+  }
+}
+.ok {
+  color: $indigo;
+}
+.warn {
+  color: $coral;
+}
+.bar {
+  height: 8px;
+  background: $lav;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 12px;
+
+  i {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, $indigo, $amber);
+    border-radius: inherit;
+    transition: width 0.3s;
+  }
+  &.thin {
+    height: 5px;
+    margin-top: 6px;
+  }
+}
+
+// ── 버튼 ──
+.primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: $navy;
+  color: white;
+  border-radius: 10px;
+  padding: 10px 15px;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+.outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 9px 13px;
+  background: $lav;
+  border-radius: 10px;
+  color: #4c5677;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+
+  &.danger {
+    background: $coral-soft;
+    color: $coral;
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+.text-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: $indigo;
+  font-size: 13px;
+  font-weight: 800;
+
+  &.muted {
+    color: $gray;
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+.icon-btn {
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  border-radius: 8px;
+  color: #9aa1b5;
+
+  &:hover:not(:disabled) {
+    background: $lav;
+    color: $navy;
+  }
+  &.danger:hover:not(:disabled) {
+    background: $coral-soft;
+    color: $coral;
+  }
+  &:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+}
+.segment {
+  display: inline-flex;
+  background: $lav;
+  border-radius: 11px;
+  padding: 3px;
+
+  button {
+    padding: 7px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    color: $gray;
+
+    &.active {
+      background: white;
+      color: $navy;
+      font-weight: 800;
+      box-shadow: 0 1px 4px #1d23401a;
+    }
+  }
+  &.small button {
+    padding: 5px 11px;
+    font-size: 12px;
+  }
+}
+.picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: white;
+  border: 1px solid $line;
+  border-radius: 11px;
+  padding: 3px;
+
+  b {
+    min-width: 92px;
+    text-align: center;
+    font-size: 14px;
+  }
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 18px 0 12px;
+}
+
+// ── 폼 ──
+.form {
+  display: grid;
+  gap: 14px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+
+  &.editing {
+    border: 1.5px solid $amber;
+    box-shadow: none;
+    margin: 6px;
+  }
+  &.inline {
+    display: flex;
+    align-items: end;
+    gap: 10px;
+
+    label {
+      flex: 1;
+
+      &.grow {
+        flex: 2;
+      }
+    }
+
+    @media (max-width: $mobile) {
+      flex-wrap: wrap;
+
+      label.grow {
+        flex-basis: 100%;
+        order: 2;
+      }
+      .primary {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  }
+  label,
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #5b6483;
+  }
+  .field {
+    align-items: flex-start;
+
+    small {
+      font-weight: 400;
+      color: $gray;
+    }
+  }
+  label {
+
+    &.switch {
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+
+      input {
+        width: 18px;
+        height: 18px;
+        accent-color: $navy;
+      }
+      small {
+        font-weight: 400;
+        color: $gray;
+      }
+    }
+  }
+  input:not([type="checkbox"]),
+  select,
+  textarea {
+    border: 1px solid #dde1ec;
+    border-radius: 9px;
+    padding: 10px 11px;
+    font-size: 14px;
+    background: white;
+    min-width: 0;
+    width: 100%;
+
+    &:focus {
+      outline: 2px solid #c9d1f2;
+      border-color: $indigo;
+    }
+  }
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+
+  .wide {
+    grid-column: 1 / -1;
+  }
+
+  @media (max-width: $mobile) {
+    grid-template-columns: 1fr 1fr;
+
+    label:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+}
+// 회원 수정 폼 안의 로그인 칸 (운영진만)
+.account {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  border: 1px dashed #d3d8e6;
+  border-radius: 12px;
+  padding: 12px 14px 14px;
+  background: #fafbfe;
+
+  legend {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0 6px;
+    font-size: 12px;
+    font-weight: 800;
+    color: $navy;
+  }
+  > small {
+    font-size: 11px;
+    color: $gray;
+    line-height: 1.5;
+  }
+}
+.primary.block {
+  width: 100%;
+  justify-content: center;
+  padding: 12px;
+}
+.sub.center {
+  text-align: center;
+}
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+
+  &.between {
+    justify-content: space-between;
+  }
+  .push-left {
+    margin-right: auto;
+  }
+}
+.msg {
+  white-space: pre-line;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: $indigo;
+  background: $lav;
+  border-radius: 9px;
+  padding: 10px 12px;
+
+  &.error {
+    color: #9a2f2c;
+    background: $coral-soft;
+  }
+}
+
+// ── 히어로 (잔액) ──
+.hero {
+  margin-top: 24px;
+  border-radius: 22px;
+  padding: 30px 32px;
+  color: white;
+  background:
+    radial-gradient(circle at 92% 10%, #f4b74055 0, transparent 40%),
+    linear-gradient(120deg, #1a2652 0%, $navy 45%, $indigo 100%);
+  position: relative;
+  overflow: hidden;
+
+  .eyebrow {
+    color: $amber;
+  }
+  &.compact {
+    margin-top: 0;
+    padding: 24px 26px;
+  }
+
+  @media (max-width: $mobile) {
+    margin-top: 16px;
+    padding: 24px 22px;
+  }
+}
+.hero-label {
+  margin: 10px 0 2px;
+  font-size: 13px;
+  color: #c9d1f2;
+
+  .compact & {
+    margin-top: 0;
+  }
+}
+.hero-amount {
+  display: block;
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+
+  @media (max-width: $mobile) {
+    font-size: 32px;
+  }
+}
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 18px;
+  background: $amber;
+  color: $ink;
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 800;
+}
+.hero-breakdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 18px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid #ffffff26;
+
+  dt {
+    font-size: 11px;
+    color: #c9d1f2;
+  }
+  dd {
+    margin: 4px 0 0;
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  @media (max-width: $mobile) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+// ── 홈 ──
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+.stat {
+  text-align: left;
+  padding: 18px 20px;
+
+  span {
+    font-size: 12px;
+    color: $gray;
+    font-weight: 700;
+  }
+  b {
+    display: block;
+    font-size: 26px;
+    margin-top: 6px;
+    color: $navy;
+
+    small {
+      font-size: 14px;
+      color: $gray;
+      font-weight: 600;
+    }
+  }
+  p {
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: $gray;
+  }
+
+  @media (max-width: $mobile) {
+    padding: 16px;
+
+    b {
+      font-size: 22px;
+    }
+  }
+}
+.my-status {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+  padding: 0;
+  text-align: left;
+
+  > div {
+    padding: 16px 18px;
+
+    & + div {
+      border-left: 1px solid $line;
+    }
+  }
+  span {
+    font-size: 12px;
+    color: $gray;
+  }
+  b {
+    display: block;
+    margin-top: 6px;
+    font-size: 17px;
+
+    small {
+      font-size: 12px;
+      color: $gray;
+    }
+  }
+
+  @media (max-width: $mobile) {
+    > div {
+      padding: 14px 12px;
+    }
+    b {
+      font-size: 15px;
+    }
+  }
+}
+// 홈 다가오는 일정
+.row.schedule {
+  .day {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: $lav;
+    color: $navy;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.1;
+
+    b {
+      font-size: 16px;
+    }
+    small {
+      font-size: 10px;
+      color: $gray;
+    }
+  }
+  .dday {
+    font-size: 12px;
+    font-weight: 800;
+    color: $indigo;
+    white-space: nowrap;
+  }
+  &.today {
+    .day {
+      background: $navy;
+      color: white;
+
+      small {
+        color: #c9d1f2;
+      }
+    }
+    .dday {
+      color: #d6487e;
+    }
+  }
+}
+// 그 자리에서 한 줄 고치기 (장부·모임 메모)
+.inline-edit {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  max-width: 420px;
+
+  input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid $indigo;
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 13px;
+    outline: 2px solid #c9d1f2;
+  }
+  .save {
+    background: $navy;
+    color: white;
+
+    &:hover:not(:disabled) {
+      background: $indigo;
+      color: white;
+    }
+  }
+}
+.session-memo {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #4c5677;
+}
+// ── 목록 ──
+.list {
+  overflow: hidden;
+
+  &.muted {
+    opacity: 0.75;
+  }
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+
+  & + & {
+    border-top: 1px solid #f0f2f7;
+  }
+  &.me {
+    background: #fffbf0;
+  }
+  .row-main {
+    flex: 1;
+    min-width: 0;
+
+    b {
+      font-size: 14px;
+    }
+    small {
+      display: block;
+      margin-top: 3px;
+      font-size: 12px;
+      color: $gray;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+
+      &.inline {
+        display: inline;
+        font-weight: 500;
+      }
+    }
+  }
+}
+.amount {
+  font-weight: 800;
+  font-size: 14px;
+  white-space: nowrap;
+
+  &.income {
+    color: $indigo;
+  }
+  &.expense {
+    color: $coral;
+  }
+}
+.ranking {
+  .rank {
+    width: 28px;
+    text-align: center;
+    font-weight: 900;
+    color: #a3aabd;
+    font-size: 15px;
+  }
+  .count {
+    font-weight: 800;
+    font-size: 14px;
+    white-space: nowrap;
+
+    small {
+      font-weight: 500;
+      color: $gray;
+      font-size: 12px;
+    }
+  }
+}
+.status {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+
+  &.ok {
+    background: $lav;
+    color: $indigo;
+  }
+  &.warn {
+    background: $coral-soft;
+    color: $coral;
+  }
+}
+.pay-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 70px;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  background: $coral-soft;
+  color: $coral;
+  white-space: nowrap;
+
+  &.on {
+    background: $navy;
+    color: white;
+  }
+}
+
+// ── 출석 ──
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 14px;
+
+  &.scroll {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+}
+.chip {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 20px;
+  background: white;
+  border: 1px solid $line;
+  font-size: 13px;
+  font-weight: 700;
+
+  small {
+    font-size: 11px;
+    color: $gray;
+    font-weight: 500;
+  }
+  &.active {
+    background: $navy;
+    border-color: $navy;
+    color: white;
+
+    small {
+      color: #c9d1f2;
+    }
+  }
+  &.static {
+    cursor: default;
+  }
+}
+.session {
+  padding: 18px 20px;
+
+  @media (max-width: $mobile) {
+    padding: 16px 14px;
+  }
+}
+.session-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 10px;
+  margin-bottom: 14px;
+
+  h3 {
+    margin: 0;
+    font-size: 19px;
+  }
+}
+// 이름 + 상태 표시가 한 줄에 들어가도록 넉넉하게 (PC 160px 이상, 모바일 2열)
+.check-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 8px;
+
+  @media (max-width: $mobile) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1.5px solid $line;
+  background: white;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: left;
+  word-break: keep-all;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+
+  // 상태 표시는 이름 오른쪽 끝으로
+  .tag {
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  .box {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    border: 1.5px solid #cdd2e1;
+    color: white;
+  }
+  &.on {
+    background: $lav;
+    border-color: $indigo;
+    color: $navy;
+
+    .box {
+      background: $indigo;
+      border-color: $indigo;
+    }
+  }
+  &.me {
+    box-shadow: inset 0 0 0 1.5px $amber;
+  }
+  &:disabled {
+    cursor: default;
+  }
+
+  @media (max-width: $mobile) {
+    padding: 10px 8px;
+    font-size: 13px;
+    gap: 6px;
+  }
+}
+
+// ── 회비 ──
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 12px;
+
+  > div {
+    padding: 14px 16px;
+
+    & + div {
+      border-left: 1px solid $line;
+    }
+  }
+  span {
+    font-size: 12px;
+    color: $gray;
+  }
+  b {
+    display: block;
+    margin-top: 4px;
+    font-size: 17px;
+
+    small {
+      font-size: 12px;
+      color: $gray;
+    }
+  }
+
+  @media (max-width: $mobile) {
+    > div {
+      padding: 12px;
+    }
+    b {
+      font-size: 15px;
+    }
+  }
+}
+.grid-wrap {
+  overflow-x: auto;
+}
+.dues-grid {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+
+  th,
+  td {
+    padding: 10px 8px;
+    text-align: center;
+    border-bottom: 1px solid #f0f2f7;
+    white-space: nowrap;
+  }
+  thead th {
+    font-size: 11px;
+    color: $gray;
+    font-weight: 700;
+  }
+  tbody th {
+    text-align: left;
+    position: sticky;
+    left: 0;
+    background: white;
+    padding-left: 16px;
+  }
+  td {
+    color: $indigo;
+  }
+  tr.me th,
+  tr.me td {
+    background: #fffbf0;
+  }
+}
+.charge-list {
+  display: grid;
+  gap: 10px;
+}
+.charge {
+  overflow: hidden;
+
+  &.open .chevron {
+    transform: rotate(180deg);
+  }
+}
+.charge-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 16px;
+  text-align: left;
+
+  .row-main {
+    flex: 1;
+    min-width: 0;
+
+    b {
+      font-size: 15px;
+    }
+    small {
+      display: block;
+      margin-top: 3px;
+      font-size: 12px;
+      color: $gray;
+    }
+  }
+  .chevron {
+    color: #a3aabd;
+    transition: transform 0.2s;
+  }
+}
+.charge-body {
+  padding: 4px 16px 16px;
+  border-top: 1px solid #f0f2f7;
+
+  .check-grid {
+    margin-top: 12px;
+  }
+  .sub {
+    margin: 12px 0 4px;
+  }
+}
+.pick-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #5b6483;
+
+  b {
+    color: $navy;
+  }
+}
