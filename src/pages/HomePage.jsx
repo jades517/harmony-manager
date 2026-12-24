@@ -46,11 +46,15 @@ export default function HomePage({
     <>
       <section className="hero">
         <span className="eyebrow">TEAM BALANCE</span>
-        <p className="hero-label">현재 잔액</p>
-        <strong className="hero-amount">{won(balance)}</strong>
-        <button className="hero-btn" onClick={() => setTab('장부')}>
-          장부 보기 <ChevronRight size={16} />
-        </button>
+        <div className="hero-row">
+          <div>
+            <p className="hero-label">현재 잔액</p>
+            <strong className="hero-amount">{won(balance)}</strong>
+          </div>
+          <button className="hero-btn" onClick={() => setTab('장부')}>
+            장부 보기 <ChevronRight size={16} />
+          </button>
+        </div>
       </section>
 
       <div className="stat-grid">
@@ -103,7 +107,7 @@ export default function HomePage({
         </button>
       </Title>
       {upcoming.length ? (
-        <div className="card list">
+        <div className="card list schedule-list">
           {upcoming.map((s) => (
             <div className={`row schedule${s.date === now ? ' today' : ''}`} key={s.id}>
               <div className="day">

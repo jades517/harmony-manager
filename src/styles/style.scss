@@ -3,6 +3,8 @@ $alabaster: #d8e2dc; // alabaster-grey: 납부 완료, 코치 배지
 $powder: #ffe5d9; // powder-petal: 미납·삭제 바탕, 오늘 일정
 $pastel-pink: #ffcad4;
 $cherry: #f4acb7; // cherry-blossom: 출석 체크
+$rose: #e08e9c; // 홈 잔액 카드 (cherry-blossom보다 진하게)
+$rose-dark: #c97684;
 $mauve: #9d8189; // dusty-mauve
 
 // 파생색: 밝은 색은 바탕에만 쓰고, 글씨는 같은 계열의 진한 톤을 씀
@@ -845,23 +847,54 @@ footer {
   border-radius: 22px;
   padding: 30px 32px;
   color: $ink;
-  background:
-    radial-gradient(circle at 92% 10%, #ffffff99 0, transparent 40%),
-    linear-gradient(120deg, $pastel-pink 0%, $powder 55%, $alabaster 100%);
+  // 홈 잔액: 흰 금액이 있는 왼쪽은 진하게, 버튼 쪽으로 갈수록 연하게
+  background: linear-gradient(100deg, $rose-dark 0%, $rose 55%, $pastel-pink 100%);
   position: relative;
   overflow: hidden;
 
   .eyebrow {
-    color: $ink;
+    color: $blossom-soft;
   }
+  // 장부 상단: 아주 연한 핑크 → 노랑
   &.compact {
+    @include card;
+    background: linear-gradient(120deg, #fff0f2, #fffae8);
     margin-top: 0;
     padding: 24px 26px;
+
+    .hero-breakdown {
+      border-top-color: $line;
+    }
   }
 
   @media (max-width: $mobile) {
     margin-top: 16px;
     padding: 24px 22px;
+  }
+}
+// 잔액은 왼쪽, 장부 보기는 오른쪽 (폭이 모자라면 버튼이 아래로)
+.hero-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  .hero-label {
+    color: $blossom-soft;
+    font-weight: 600;
+  }
+  .hero-amount {
+    color: white;
+    white-space: nowrap;
+
+    @media (max-width: $mobile) {
+      font-size: clamp(22px, 7.2vw, 32px);
+    }
+  }
+  .hero-btn {
+    margin: 0 0 4px auto;
+    white-space: nowrap;
   }
 }
 .hero-label {
@@ -1037,6 +1070,52 @@ footer {
       }
     }
     .dday {
+      color: $brick;
+    }
+  }
+}
+// 일정 카드 강조: 전체는 연분홍 바탕, 가장 가까운 모임(첫 줄)은 더 크고 진하게
+.schedule-list {
+  background: #fffafa;
+  border-color: #fbe0e5;
+
+  .row {
+    border-color: #fbe0e5;
+  }
+  .row.schedule .day {
+    background: white;
+  }
+  .row.schedule .dday {
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: white;
+  }
+  .row.schedule:first-child {
+    padding: 18px 16px;
+    background: linear-gradient(120deg, #fef7e2, #ffe4e9);
+
+    .day {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+
+      b {
+        font-size: 20px;
+      }
+      small {
+        font-size: 11px;
+      }
+    }
+    .row-main b {
+      font-size: 17px;
+    }
+    .row-main small {
+      font-size: 13px;
+      color: $ink-soft;
+    }
+    .dday {
+      font-size: 14px;
+      padding: 7px 13px;
       color: $brick;
     }
   }
