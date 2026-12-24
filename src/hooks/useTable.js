@@ -44,8 +44,9 @@ export default function useTable(table, { order = 'created_at', ascending = true
     }
     const { data, error } = await buildQuery(supabase.from(table));
     if (error) {
-      setError(`${table}: ${error.message}`);
       await reload();
+      // 23503·23001: 다른 기록(출석·회비·회식 등)이 이 행을 쓰고 있음
+      setError(['23503', '23001'].includes(error.code) ? '연결된 기록이 있어 삭제할 수 없어요.' : `${table}: ${error.message}`);
       return false;
     }
     setError(null);

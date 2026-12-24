@@ -5,26 +5,34 @@ import MemberTags, { TagLegend } from '../components/MemberTags';
 import { formatDate, monthLabel, shiftMonth, sum, thisMonth, today, won } from '../lib/format';
 import Popup from '../lib/popup';
 import { STATUS, inRoster, isValid } from '../lib/stats';
+import EventsView from './EventsView';
 
+const VIEWS = ['월별', '연간', '회식·이벤트'];
 const FILTERS = ['전체', '미납', '납부'];
 
-// 회비: 월별 납부 체크 + 연간 현황 + 추가 징수. 체크는 운영진·총무만
+// 회비: 월별 납부 체크 + 연간 현황 + 추가 징수 + 회식·이벤트 정산. 체크는 운영진·총무만
 export default function DuesPage(props) {
   const [view, setView] = useState('월별');
   return (
     <>
       <Title eyebrow="DUES" title="회비">
         <div className="segment">
-          {['월별', '연간'].map((v) => (
+          {VIEWS.map((v) => (
             <button key={v} className={view === v ? 'active' : ''} onClick={() => setView(v)}>
               {v}
             </button>
           ))}
         </div>
       </Title>
-      <TagLegend />
-      {view === '월별' ? <MonthlyDues {...props} /> : <YearlyDues {...props} />}
-      <ExtraCharges {...props} />
+      {view === '회식·이벤트' ? (
+        <EventsView {...props} />
+      ) : (
+        <>
+          <TagLegend />
+          {view === '월별' ? <MonthlyDues {...props} /> : <YearlyDues {...props} />}
+          <ExtraCharges {...props} />
+        </>
+      )}
     </>
   );
 }
