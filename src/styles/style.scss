@@ -1,33 +1,38 @@
-// 하모니 매니저 팔레트: 하늘 · 민트 · 분홍 + 진한 남보라 글씨
-$frosted: #7bdff2; // frosted-blue: 주요 버튼
-$icy-aqua: #b2f7ef;
-$mint-cream: #eff7f6;
-$petal: #f7d6e0; // petal-frost
-$blush: #f2b5d4; // blush-pop
-$midnight: #25193b; // 글씨, 감독 배지
+// 하모니 매니저 팔레트: 벚꽃 분홍 + 연한 세이지 + 모브
+$alabaster: #d8e2dc; // alabaster-grey: 납부 완료, 코치 배지
+$powder: #ffe5d9; // powder-petal: 미납·삭제 바탕, 오늘 일정
+$pastel-pink: #ffcad4;
+$cherry: #f4acb7; // cherry-blossom: 출석 체크
+$mauve: #9d8189; // dusty-mauve
 
-// 파생색: 위의 밝은 색은 바탕에만 쓰고(위에는 진한 글씨), 글씨는 진한 톤을 씀
-$avatar-blue: #1a7c93; // 아바타는 흰 글씨라 바탕을 진하게
-$avatar-pink: #b34d86;
-$page: #fafafa; // 페이지 배경: 아주 연한 회색
-$aqua-soft: #dff5f2;
-$ink: $midnight;
-$ink-soft: #463c5a;
-$gray: #5f6277;
-$blue: #1d6a85; // 링크·수입 글씨, 입력창 테두리
-$rose-deep: #b52f66; // 미납·지출·오류 글씨
-$rose-soft: #ffe8f0;
-$sand: #fff0cc;
+// 파생색: 밝은 색은 바탕에만 쓰고, 글씨는 같은 계열의 진한 톤을 씀
+$button: $pastel-pink; // 주요 버튼
+$plan-twice: #eecbd0; // 유효 배지: 같은 로즈 계열, 농도만 다르게
+$plan-once: #f9e4e6;
+$avatar-twice: #925a67; // 아바타는 흰 글씨라 바탕을 진하게
+$avatar-once: #b5828d;
+$avatar-mauve: #896b75;
+$mauve-deep: #705861;
+$page: #fefefe; // 페이지 배경: 거의 흰색
+$blossom-soft: #fff4f5;
+$sage: #9dbbaa; // 프로그레스바
+$sage-soft: #eff4f1;
+$ink: #3d2f35;
+$ink-soft: #5a484f;
+$gray: #75656b;
+$sage-deep: #4a6957; // 링크·수입 글씨, 입력창 테두리
+$brick: #b0353f; // 미납·지출·오류 글씨
+$sand: #fbf0d0;
 $sand-ink: #6b5426;
-$silver: #e2e8e8;
-$line: #dbe9e7;
+$silver: #ebe7e8;
+$line: #eee5e6;
 $mobile: 700px;
 
 @mixin card {
   background: white;
   border: 1px solid $line;
   border-radius: 16px;
-  box-shadow: 0 4px 16px #25193b0a;
+  box-shadow: 0 4px 16px #3d2f350a;
 }
 
 // ── 기본 ──
@@ -84,7 +89,7 @@ footer {
   text-align: center;
   padding: 50px 0 40px;
   font-size: 11px;
-  color: #84969a;
+  color: #9b8a90;
   letter-spacing: 1px;
 
   @media (max-width: $mobile) {
@@ -117,8 +122,8 @@ footer {
       color: $gray;
 
       &.active {
-        background: $aqua-soft;
-        color: $midnight;
+        background: $sage-soft;
+        color: $ink;
         font-weight: 800;
       }
     }
@@ -137,7 +142,7 @@ footer {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: $midnight;
+  color: $ink;
   font-size: 21px;
   font-weight: 900;
   letter-spacing: -1px;
@@ -167,7 +172,7 @@ footer {
   }
 
   &.open {
-    background: $aqua-soft;
+    background: $sage-soft;
 
     .profile-info {
       max-width: 80px;
@@ -198,7 +203,7 @@ footer {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: $avatar-pink;
+  background: $avatar-mauve;
   color: white;
   font-size: 12px;
   font-weight: 800;
@@ -207,16 +212,16 @@ footer {
     width: 32px;
     height: 32px;
     font-size: 11px;
-    background: $aqua-soft;
-    color: $midnight;
+    background: $sage-soft;
+    color: $ink;
 
     // 회원 목록: 아바타 색 = 상태 (배지와 같은 계열, 흰 글씨가 보이게 더 진하게)
     &.plan-twice {
-      background: $avatar-blue;
+      background: $avatar-twice;
       color: white;
     }
     &.plan-once {
-      background: $avatar-pink;
+      background: $avatar-once;
       color: white;
     }
     &.resting {
@@ -229,7 +234,7 @@ footer {
     }
   }
 }
-// 직책 배지(감독·코치): 진한 남보라 바탕에 흰 글씨로 가장 눈에 띄게
+// 직책 배지(감독·코치): 진한 모브 바탕에 흰 글씨로 가장 눈에 띄게
 .title-badge {
   font-style: normal;
   font-size: 10px;
@@ -238,11 +243,11 @@ footer {
   border-radius: 6px;
   margin-left: 6px;
   vertical-align: 2px;
-  background: $midnight;
+  background: $mauve-deep;
   color: white;
 
   &.coach {
-    background: $icy-aqua;
+    background: $alabaster;
     color: $ink;
   }
 }
@@ -255,15 +260,15 @@ footer {
   border-radius: 6px;
   margin-left: 6px;
   vertical-align: 2px;
-  border: 1px solid #bcd2cf;
+  border: 1px solid #d6c8cb;
   background: white;
   color: $gray;
 
   // 운영진(회장·부회장·총무, 테두리만): 분홍. 상태 배지 색과 겹치지 않게
   &.staff {
-    border-color: #efb4cb;
-    background: #fff5f8;
-    color: $rose-deep;
+    border-color: $cherry;
+    background: $blossom-soft;
+    color: $mauve-deep;
   }
 }
 
@@ -290,14 +295,14 @@ footer {
       gap: 3px;
       padding: 6px 0;
       font-size: 11px;
-      color: #84969a;
+      color: #9b8a90;
 
       &.active {
-        color: $midnight;
+        color: $ink;
         font-weight: 800;
 
         svg {
-          color: $blue;
+          color: $sage-deep;
         }
       }
     }
@@ -313,7 +318,7 @@ footer {
     font-size: 34px;
     line-height: 1.25;
     margin: 12px 0;
-    color: $midnight;
+    color: $ink;
   }
   p {
     color: $gray;
@@ -335,7 +340,7 @@ footer {
   font-size: 11px;
   letter-spacing: 2px;
   font-weight: 800;
-  color: $blue;
+  color: $sage-deep;
 }
 .title {
   display: flex;
@@ -364,7 +369,7 @@ footer {
   color: $gray;
 
   b {
-    color: $midnight;
+    color: $ink;
   }
 }
 .hint {
@@ -378,7 +383,7 @@ footer {
 }
 .group-title {
   font-size: 14px;
-  color: $midnight;
+  color: $ink;
   margin: 22px 2px 8px;
 
   small {
@@ -407,9 +412,9 @@ footer {
     color: $sand-ink;
   }
   &.error {
-    background: $rose-soft;
+    background: $powder;
     box-shadow: none;
-    color: #962352;
+    color: #8f2b33;
   }
   code {
     font-size: 11px;
@@ -419,12 +424,12 @@ footer {
   }
 }
 .empty {
-  border: 1px dashed #c6dad7;
+  border: 1px dashed #dccfd2;
   border-radius: 14px;
   padding: 22px;
   text-align: center;
   font-size: 13px;
-  color: #64777b;
+  color: #7a6a70;
   background: white;
 }
 .tag {
@@ -442,17 +447,17 @@ footer {
     display: inline-flex;
     align-items: center;
     gap: 3px;
-    background: $aqua-soft;
-    color: $blue;
+    background: $sage-soft;
+    color: $sage-deep;
   }
   // 상태 배지 세트 (사이트 팔레트에 맞춤)
-  // 유효: 주2회 하늘, 주1회 분홍 / 휴식: 모래색 / 탈퇴: 회색
+  // 유효: 같은 로즈 계열, 주2회가 살짝 더 진하게 / 휴식: 모래색 / 탈퇴: 회색
   &.plan-twice {
-    background: $frosted;
+    background: $plan-twice;
     color: $ink;
   }
   &.plan-once {
-    background: $blush;
+    background: $plan-once;
     color: $ink;
   }
   &.resting {
@@ -482,14 +487,14 @@ footer {
   }
 }
 .ok {
-  color: $blue;
+  color: $sage-deep;
 }
 .warn {
-  color: $rose-deep;
+  color: $brick;
 }
 .bar {
   height: 8px;
-  background: $aqua-soft;
+  background: #fafafa;
   border-radius: 10px;
   overflow: hidden;
   margin-top: 12px;
@@ -497,7 +502,7 @@ footer {
   i {
     display: block;
     height: 100%;
-    background: linear-gradient(90deg, $frosted, $blush);
+    background: linear-gradient(90deg, $alabaster, $sage);
     border-radius: inherit;
     transition: width 0.3s;
   }
@@ -512,12 +517,12 @@ footer {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: $frosted;
+  background: $button;
   color: $ink;
   border-radius: 10px;
   padding: 10px 15px;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 300;
   white-space: nowrap;
 
   &:disabled {
@@ -535,13 +540,13 @@ footer {
   border-radius: 10px;
   color: $ink-soft;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 300;
   white-space: nowrap;
 
   &.danger {
-    background: $rose-soft;
+    background: $powder;
     box-shadow: none;
-    color: $rose-deep;
+    color: $brick;
   }
   &:disabled {
     opacity: 0.5;
@@ -552,7 +557,7 @@ footer {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: $blue;
+  color: $sage-deep;
   font-size: 13px;
   font-weight: 800;
 
@@ -569,15 +574,15 @@ footer {
   place-items: center;
   padding: 6px;
   border-radius: 8px;
-  color: #84969a;
+  color: #9b8a90;
 
   &:hover:not(:disabled) {
-    background: $aqua-soft;
-    color: $midnight;
+    background: $sage-soft;
+    color: $ink;
   }
   &.danger:hover:not(:disabled) {
-    background: $rose-soft;
-    color: $rose-deep;
+    background: $powder;
+    color: $brick;
   }
   &:disabled {
     opacity: 0.3;
@@ -586,7 +591,7 @@ footer {
 }
 .segment {
   display: inline-flex;
-  background: $aqua-soft;
+  background: $sage-soft;
   border-radius: 11px;
   padding: 3px;
 
@@ -595,12 +600,13 @@ footer {
     border-radius: 9px;
     font-size: 13px;
     color: $gray;
+    white-space: nowrap; // 좁아도 글자가 세로로 쪼개지지 않게
 
     &.active {
       background: white;
-      color: $midnight;
+      color: $ink;
       font-weight: 800;
-      box-shadow: 0 1px 4px #25193b1a;
+      box-shadow: 0 1px 4px #3d2f351a;
     }
   }
   &.small button {
@@ -640,7 +646,7 @@ footer {
   margin-bottom: 14px;
 
   &.editing {
-    border: 1.5px solid $blush;
+    border: 1.5px solid $mauve;
     box-shadow: none;
     margin: 6px;
   }
@@ -699,7 +705,7 @@ footer {
       input {
         width: 18px;
         height: 18px;
-        accent-color: $midnight;
+        accent-color: $ink;
       }
       small {
         font-weight: 400;
@@ -710,7 +716,7 @@ footer {
   input:not([type="checkbox"]),
   select,
   textarea {
-    border: 1px solid #d2e3e0;
+    border: 1px solid #e4d9db;
     border-radius: 9px;
     padding: 10px 11px;
     font-size: 14px;
@@ -719,8 +725,8 @@ footer {
     width: 100%;
 
     &:focus {
-      outline: 2px solid $icy-aqua;
-      border-color: $blue;
+      outline: 2px solid $pastel-pink;
+      border-color: $sage-deep;
     }
   }
 }
@@ -741,15 +747,44 @@ footer {
     }
   }
 }
+// 회원 수정 폼: 버튼 묶음이 들어갈 폭이 안 되면 한 줄에 하나씩
+.form.editing .form-grid {
+  @media (max-width: $mobile) {
+    grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+
+    .segment {
+      width: 100%;
+
+      button {
+        flex: 1;
+        padding: 9px 4px;
+      }
+    }
+  }
+}
+.form.editing .account .form-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+}
+// 삭제 안내 문구가 길어도 취소·저장은 한 줄에 나란히
+.form.editing .form-actions {
+  @media (max-width: $mobile) {
+    flex-wrap: nowrap;
+
+    .push-left {
+      text-align: left;
+      word-break: keep-all;
+    }
+  }
+}
 // 회원 수정 폼 안의 로그인 칸 (운영진만)
 .account {
   display: grid;
   gap: 10px;
   margin: 0;
-  border: 1px dashed #c6dad7;
+  border: 1px dashed #dccfd2;
   border-radius: 12px;
   padding: 12px 14px 14px;
-  background: $mint-cream;
+  background: $sage-soft;
 
   legend {
     display: flex;
@@ -758,7 +793,7 @@ footer {
     padding: 0 6px;
     font-size: 12px;
     font-weight: 800;
-    color: $midnight;
+    color: $ink;
   }
   > small {
     font-size: 11px;
@@ -793,14 +828,14 @@ footer {
   margin: 0;
   font-size: 13px;
   line-height: 1.5;
-  color: $blue;
-  background: $aqua-soft;
+  color: $sage-deep;
+  background: $sage-soft;
   border-radius: 9px;
   padding: 10px 12px;
 
   &.error {
-    color: #962352;
-    background: $rose-soft;
+    color: #8f2b33;
+    background: $powder;
   }
 }
 
@@ -812,7 +847,7 @@ footer {
   color: $ink;
   background:
     radial-gradient(circle at 92% 10%, #ffffff99 0, transparent 40%),
-    linear-gradient(120deg, $frosted 0%, $icy-aqua 45%, $petal 100%);
+    linear-gradient(120deg, $pastel-pink 0%, $powder 55%, $alabaster 100%);
   position: relative;
   overflow: hidden;
 
@@ -858,7 +893,7 @@ footer {
   border-radius: 10px;
   padding: 9px 14px;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 300;
 }
 .hero-breakdown {
   display: grid;
@@ -866,7 +901,7 @@ footer {
   gap: 10px;
   margin: 18px 0 0;
   padding-top: 16px;
-  border-top: 1px solid #25193b26;
+  border-top: 1px solid #3d2f3526;
 
   dt {
     font-size: 11px;
@@ -903,7 +938,7 @@ footer {
     display: block;
     font-size: 26px;
     margin-top: 6px;
-    color: $midnight;
+    color: $ink;
 
     small {
       font-size: 14px;
@@ -970,8 +1005,8 @@ footer {
     width: 44px;
     height: 44px;
     border-radius: 12px;
-    background: $aqua-soft;
-    color: $midnight;
+    background: $sage-soft;
+    color: $ink;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -989,12 +1024,12 @@ footer {
   .dday {
     font-size: 12px;
     font-weight: 800;
-    color: $blue;
+    color: $sage-deep;
     white-space: nowrap;
   }
   &.today {
     .day {
-      background: $petal;
+      background: $powder;
       color: $ink;
 
       small {
@@ -1002,7 +1037,7 @@ footer {
       }
     }
     .dday {
-      color: $rose-deep;
+      color: $brick;
     }
   }
 }
@@ -1017,18 +1052,18 @@ footer {
   input {
     flex: 1;
     min-width: 0;
-    border: 1px solid $blue;
+    border: 1px solid $sage-deep;
     border-radius: 8px;
     padding: 7px 10px;
     font-size: 13px;
-    outline: 2px solid $icy-aqua;
+    outline: 2px solid $pastel-pink;
   }
   .save {
-    background: $frosted;
+    background: $button;
     color: $ink;
 
     &:hover:not(:disabled) {
-      background: $icy-aqua;
+      background: $powder;
       color: $ink;
     }
   }
@@ -1056,10 +1091,10 @@ footer {
   padding: 13px 16px;
 
   & + & {
-    border-top: 1px solid #eaf2f1;
+    border-top: 1px solid #f4eeee;
   }
   &.me {
-    background: #f3fbfa;
+    background: #fdf7f5;
   }
   .row-main {
     flex: 1;
@@ -1090,10 +1125,10 @@ footer {
   white-space: nowrap;
 
   &.income {
-    color: $blue;
+    color: $sage-deep;
   }
   &.expense {
-    color: $rose-deep;
+    color: $brick;
   }
 }
 .ranking {
@@ -1101,7 +1136,7 @@ footer {
     width: 28px;
     text-align: center;
     font-weight: 900;
-    color: #84969a;
+    color: #9b8a90;
     font-size: 15px;
   }
   .count {
@@ -1124,12 +1159,12 @@ footer {
   white-space: nowrap;
 
   &.ok {
-    background: $aqua-soft;
-    color: $blue;
+    background: $sage-soft;
+    color: $sage-deep;
   }
   &.warn {
-    background: $rose-soft;
-    color: $rose-deep;
+    background: $powder;
+    color: $brick;
   }
 }
 .pay-btn {
@@ -1141,13 +1176,13 @@ footer {
   padding: 8px 12px;
   border-radius: 10px;
   font-size: 13px;
-  font-weight: 800;
-  background: $rose-soft;
-  color: $rose-deep;
+  font-weight: 300;
+  background: $powder;
+  color: $brick;
   white-space: nowrap;
 
   &.on {
-    background: $frosted;
+    background: $alabaster;
     color: $ink;
   }
 }
@@ -1184,8 +1219,8 @@ footer {
     font-weight: 500;
   }
   &.active {
-    background: $frosted;
-    border-color: $frosted;
+    background: $button;
+    border-color: $button;
     color: $ink;
 
     small {
@@ -1254,22 +1289,22 @@ footer {
     width: 20px;
     height: 20px;
     border-radius: 6px;
-    border: 1.5px solid #bcd2cf;
+    border: 1.5px solid #d6c8cb;
     color: white;
   }
   &.on {
-    background: $aqua-soft;
-    border-color: $frosted;
-    color: $midnight;
+    background: $blossom-soft;
+    border-color: $cherry;
+    color: $ink;
 
     .box {
-      background: $frosted;
-      border-color: $frosted;
+      background: $cherry;
+      border-color: $cherry;
       color: $ink;
     }
   }
   &.me {
-    box-shadow: inset 0 0 0 1.5px $blush;
+    box-shadow: inset 0 0 0 1.5px $mauve;
   }
   &:disabled {
     cursor: default;
@@ -1331,7 +1366,7 @@ footer {
   td {
     padding: 10px 8px;
     text-align: center;
-    border-bottom: 1px solid #eaf2f1;
+    border-bottom: 1px solid #f4eeee;
     white-space: nowrap;
   }
   thead th {
@@ -1347,11 +1382,11 @@ footer {
     padding-left: 16px;
   }
   td {
-    color: $blue;
+    color: $sage-deep;
   }
   tr.me th,
   tr.me td {
-    background: #f3fbfa;
+    background: #fdf7f5;
   }
 }
 .charge-list {
@@ -1388,13 +1423,13 @@ footer {
     }
   }
   .chevron {
-    color: #84969a;
+    color: #9b8a90;
     transition: transform 0.2s;
   }
 }
 .charge-body {
   padding: 4px 16px 16px;
-  border-top: 1px solid #eaf2f1;
+  border-top: 1px solid #f4eeee;
 
   .check-grid {
     margin-top: 12px;
@@ -1413,6 +1448,6 @@ footer {
   color: $ink-soft;
 
   b {
-    color: $midnight;
+    color: $ink;
   }
 }
