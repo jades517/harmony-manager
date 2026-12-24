@@ -1,7 +1,9 @@
 import { sum } from './format';
 
 export const NAV = ['홈', '출석', '회비', '장부', '회원'];
-export const PASSWORD_TAB = '비밀번호'; // 메뉴에는 없고 프로필에서만 들어가는 화면
+// 메뉴에는 없는 화면
+export const PASSWORD_TAB = '비밀번호'; // 프로필에서 들어감
+export const REPORT_TAB = '리포트'; // 홈(첫째 주 안내)·장부에서 들어감
 
 export const EXPENSE_CATEGORIES = ['구장 대여비', '비품 구매', '기타 지출'];
 export const INCOME_CATEGORIES = ['이월금', '기타 수입'];

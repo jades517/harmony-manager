@@ -1,7 +1,8 @@
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, FileText } from 'lucide-react';
 import { Title } from '../components/Picker';
 import { formatDate, monthLabel, thisMonth, today, weekday, won } from '../lib/format';
-import { attendanceRanking, balanceOf } from '../lib/stats';
+import { monthlyReport, reportMonthToAnnounce } from '../lib/report';
+import { REPORT_TAB, attendanceRanking, balanceOf } from '../lib/stats';
 
 // 'D-3', '오늘'
 const dday = (date) => {
@@ -42,6 +43,19 @@ export default function HomePage({
   const mine = me.member && (ranking.list.find((r) => r.member.id === me.member.id) ?? { count: 0 });
   const rate = ranking.total ? Math.round((mine?.count / ranking.total) * 100) : 0;
 
+  // 매월 첫째 주에만 지난달 리포트 안내 (기록이 있는 달만)
+  const reportMonth = reportMonthToAnnounce(now);
+  const report =
+    reportMonth &&
+    monthlyReport(reportMonth, {
+      payments: payments.rows,
+      charges: charges.rows,
+      chargeMembers: chargeMembers.rows,
+      ledger: ledger.rows,
+      sessions: sessions.rows,
+      attendance: attendance.rows,
+    });
+
   return (
     <>
       <section className="hero">
@@ -56,6 +70,19 @@ export default function HomePage({
           </button>
         </div>
       </section>
+
+      {report && !report.isEmpty && (
+        <button className="card report-notice" onClick={() => setTab(REPORT_TAB)}>
+          <FileText size={20} />
+          <span>
+            <b>{Number(reportMonth.slice(5))}월 리포트가 나왔어요</b>
+            <small>
+              들어온 돈 {won(report.income)} · 나간 돈 {won(report.expense)}
+            </small>
+          </span>
+          <ChevronRight size={18} />
+        </button>
+      )}
 
       <div className="stat-grid">
         <button className="card stat" onClick={() => setTab('회비')}>

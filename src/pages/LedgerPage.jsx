@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { Pencil, Plus, Trash2, X } from 'lucide-react';
+import { FileText, Pencil, Plus, Trash2, X } from 'lucide-react';
 import { Title } from '../components/Picker';
 import InlineEdit from '../components/InlineEdit';
 import { formatDate, monthLabel, today, won } from '../lib/format';
 import Popup from '../lib/popup';
-import { EXPENSE_CATEGORIES, INCOME_CATEGORIES, balanceOf } from '../lib/stats';
+import { EXPENSE_CATEGORIES, INCOME_CATEGORIES, REPORT_TAB, balanceOf } from '../lib/stats';
 
 const FILTERS = [
   ['all', '전체'],
@@ -13,7 +13,7 @@ const FILTERS = [
 ];
 
 // 장부: 잔액 요약 + 회비 외 수입·지출 기록. 기록은 운영진·총무만
-export default function LedgerPage({ me, payments, charges, chargeMembers, ledger }) {
+export default function LedgerPage({ me, payments, charges, chargeMembers, ledger, setTab }) {
   const [creating, setCreating] = useState(false);
   const [filter, setFilter] = useState('all');
   const totals = balanceOf({
@@ -48,6 +48,9 @@ export default function LedgerPage({ me, payments, charges, chargeMembers, ledge
   return (
     <>
       <Title eyebrow="LEDGER" title="장부">
+        <button className="outline" onClick={() => setTab(REPORT_TAB)}>
+          <FileText size={15} /> 월별 리포트
+        </button>
         {me.canManage && !creating && (
           <button className="primary" onClick={() => setCreating(true)}>
             <Plus size={16} /> 기록 추가
