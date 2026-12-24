@@ -296,16 +296,17 @@ footer {
       align-items: center;
       gap: 3px;
       padding: 6px 0;
+      width: 100%;
+      max-width: 72px;
+      justify-self: center;
+      border-radius: 14px;
       font-size: 11px;
       color: #9b8a90;
 
+      // 선택된 탭: 중간 로즈 둥근 사각형에 흰 아이콘·글씨
       &.active {
-        color: $ink;
-        font-weight: 800;
-
-        svg {
-          color: $sage-deep;
-        }
+        background: $rose;
+        color: white;
       }
     }
   }
