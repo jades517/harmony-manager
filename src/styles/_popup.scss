@@ -1,0 +1,161 @@
+// 팝업 스타일 (lib/popup.js). 색은 style.scss 에서 테마 색으로 넘겨받음
+$primary-bg: #000 !default;
+$primary-color: #fff !default;
+$danger-bg: #dc3545 !default;
+$danger-color: #fff !default;
+$text: #111 !default;
+$text-soft: #555 !default;
+$border: #ddd !default;
+$focus: #508cff !default;
+$backdrop: rgba(0, 0, 0, 0.25) !default;
+
+$radius: 16px;
+$radius-btn: 10px;
+$shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+$transition: 0.16s ease;
+$padding: 24px;
+$gap: 8px;
+$breakpoint: 640px;
+
+.popup {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $padding;
+
+  &:not(.show) {
+    pointer-events: none; // 닫히는 동안 뒤 화면을 바로 누를 수 있게
+  }
+
+  &-backdrop {
+    position: absolute;
+    inset: 0;
+    background: $backdrop;
+    opacity: 0;
+    transition: opacity $transition;
+  }
+
+  &-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 400px;
+    max-height: 100%;
+    overflow: hidden;
+    outline: none;
+    background: white;
+    border-radius: $radius;
+    box-shadow: $shadow;
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity $transition,
+      transform $transition;
+  }
+
+  &.show &-backdrop {
+    opacity: 1;
+  }
+  &.show &-panel {
+    opacity: 1;
+    transform: none;
+  }
+
+  &-title {
+    margin: 0;
+    padding: $padding $padding 0;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: $text;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  &-body {
+    padding: $gap $padding 0;
+    overflow: auto;
+    font-size: 14px;
+    line-height: 1.6;
+    color: $text-soft;
+    white-space: pre-line;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+
+    &:first-child {
+      padding-top: $padding;
+    }
+  }
+
+  // 버튼이 2개면 가로로 나란히, 1개거나 3개 이상이면 세로로
+  &-footer {
+    display: flex;
+    flex-direction: column-reverse;
+    flex-shrink: 0;
+    gap: $gap;
+    padding: 20px $padding $padding;
+
+    &:has(button:nth-child(2):last-child) {
+      flex-direction: row;
+
+      button {
+        flex: 1;
+        min-width: 0;
+      }
+    }
+  }
+
+  &-btn {
+    padding: 13px 16px;
+    border: 1px solid transparent;
+    border-radius: $radius-btn;
+    background: $primary-bg;
+    color: $primary-color;
+    font-size: 14px;
+    font-weight: 300;
+    transition: filter 0.2s ease;
+
+    &:hover {
+      filter: brightness(0.96);
+    }
+    &:focus-visible {
+      outline: 2px solid $focus;
+      outline-offset: 2px;
+    }
+
+    &.cancel {
+      border-color: $border;
+      background: white;
+      color: $text;
+    }
+    &.danger {
+      background: $danger-bg;
+      color: $danger-color;
+    }
+  }
+
+  // 아래에서 올라오는 시트
+  &.bottom-sheet {
+    align-items: flex-end;
+    padding: 0;
+  }
+  &.bottom-sheet &-panel {
+    max-width: $breakpoint;
+    border-radius: $radius $radius 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    transform: translateY(100%);
+  }
+  &.bottom-sheet.show &-panel {
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &-panel,
+    &-backdrop {
+      transition: none;
+    }
+  }
+}

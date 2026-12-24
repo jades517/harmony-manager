@@ -4,6 +4,7 @@ import { Title } from '../components/Picker';
 import MemberTags, { TagLegend, statusClass, statusTitle } from '../components/MemberTags';
 import { ROLE_LABEL, roleClass } from '../components/Header';
 import { initials, won } from '../lib/format';
+import Popup from '../lib/popup';
 import { PLAN, PLAN_FEE, STATUS, TITLE } from '../lib/stats';
 import { supabase } from '../lib/supabase';
 
@@ -261,7 +262,15 @@ function MemberForm({ me, member, members, membersTable, attendance, payments, c
 
   const submit = async (e) => {
     e.preventDefault();
-    if (sameName && !confirm(`'${form.name.trim()}' 이름의 회원이 이미 있어요. 그래도 저장할까요?`)) return;
+    if (
+      sameName &&
+      !(await Popup.confirm({
+        title: `'${form.name.trim()}' 이름의 회원이 이미 있어요`,
+        message: '그래도 저장할까요?',
+        okText: '저장',
+      }))
+    )
+      return;
     setBusy(true);
     setError('');
     const values = {
@@ -282,7 +291,10 @@ function MemberForm({ me, member, members, membersTable, attendance, payments, c
         return;
       }
       await onSaved();
-      alert(`${values.name}님은 명단에 추가했지만 로그인 설정은 실패했어요.\n${message}\n연필을 눌러 다시 설정해 주세요.`);
+      await Popup.alert({
+        title: '로그인 설정은 실패했어요',
+        message: `${values.name}님은 명단에 추가했어요.\n${message}\n연필을 눌러 다시 설정해 주세요.`,
+      });
       onDone();
     };
 
@@ -290,7 +302,10 @@ function MemberForm({ me, member, members, membersTable, attendance, payments, c
     if (me.canManage) {
       const loginId = account.loginId.trim().toLowerCase();
       if (loginId !== savedLogin || account.password) {
-        if (!loginId && savedLogin && !confirm(`${values.name}님의 로그인을 없앨까요?`)) return setBusy(false);
+        if (!loginId && savedLogin) {
+          const ok = await Popup.confirm({ title: `${values.name}님의 로그인을 없앨까요?`, okText: '없애기', danger: true });
+          if (!ok) return setBusy(false);
+        }
         const { error } = await supabase.rpc('mgr_set_login', {
           p_member: id,
           p_login_id: loginId,
@@ -304,19 +319,31 @@ function MemberForm({ me, member, members, membersTable, attendance, payments, c
       }
       // 내 비밀번호를 바꾸면 내 로그인도 끊기므로 새 정보로 다시 로그인
       if (id === me.id && account.password) {
-        alert(`로그인 정보를 바꿨어요.\n아이디: ${loginId}\n\n새 비밀번호로 다시 로그인해 주세요.`);
+        await Popup.alert({
+          title: '로그인 정보를 바꿨어요',
+          message: `아이디: ${loginId}\n\n새 비밀번호로 다시 로그인해 주세요.`,
+          dismissible: false,
+        });
         window.location.reload();
         return;
       }
       await Promise.all([onSaved(), membersTable.reload()]);
-      if (account.password) alert(`${values.name}님의 로그인 정보\n아이디: ${loginId}\n비밀번호: ${account.password}\n\n이 내용을 본인에게 전달해 주세요.`);
+      if (account.password) {
+        // 비밀번호는 다시 볼 수 없으므로 바깥을 잘못 눌러 닫히지 않게
+        await Popup.alert({
+          title: `${values.name}님의 로그인 정보`,
+          message: `아이디: ${loginId}\n비밀번호: ${account.password}\n\n이 내용을 본인에게 전달해 주세요.`,
+          dismissible: false,
+        });
+      }
     }
     setBusy(false);
     onDone();
   };
 
   const remove = async () => {
-    if (!confirm(`${member.name}님을 명단에서 삭제할까요?`)) return;
+    const ok = await Popup.confirm({ title: `${member.name}님을 명단에서 삭제할까요?`, okText: '삭제', danger: true });
+    if (!ok) return;
     if (await membersTable.remove(member.id)) onDone();
   };
 

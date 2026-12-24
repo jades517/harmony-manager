@@ -30,6 +30,17 @@ $silver: #ebe7e8;
 $line: #eee5e6;
 $mobile: 700px;
 
+@use "popup" with (
+  $primary-bg: $button,
+  $primary-color: $ink,
+  $danger-bg: $powder,
+  $danger-color: $brick,
+  $text: $ink,
+  $text-soft: $ink-soft,
+  $border: $line,
+  $focus: $mauve
+);
+
 @mixin card {
   background: white;
   border: 1px solid $line;
@@ -1530,4 +1541,9 @@ footer {
   b {
     color: $ink;
   }
+}
+
+// ── 비밀번호 변경 화면 ──
+.password-form {
+  max-width: 420px;
 }

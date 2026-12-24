@@ -3,6 +3,7 @@ import { Pencil, Plus, Trash2, X } from 'lucide-react';
 import { Title } from '../components/Picker';
 import InlineEdit from '../components/InlineEdit';
 import { formatDate, monthLabel, today, won } from '../lib/format';
+import Popup from '../lib/popup';
 import { EXPENSE_CATEGORIES, INCOME_CATEGORIES, balanceOf } from '../lib/stats';
 
 const FILTERS = [
@@ -25,6 +26,15 @@ export default function LedgerPage({ me, payments, charges, chargeMembers, ledge
   const [editingId, setEditingId] = useState(null);
   const saveMemo = async (e, memo) => {
     if (memo === e.memo || (await ledger.update(e.id, { memo }))) setEditingId(null);
+  };
+  const removeEntry = async (e) => {
+    const ok = await Popup.confirm({
+      title: '기록을 삭제할까요?',
+      message: `${e.category} ${won(e.amount)}`,
+      okText: '삭제',
+      danger: true,
+    });
+    if (ok) ledger.remove(e.id);
   };
   const shown = ledger.rows.filter((e) => filter === 'all' || e.kind === filter);
   // 월별로 묶어서 보여줌 (이미 날짜 최신순)
@@ -116,7 +126,7 @@ export default function LedgerPage({ me, payments, charges, chargeMembers, ledge
                     <button
                       className="icon-btn danger"
                       aria-label="삭제"
-                      onClick={() => confirm(`${e.category} ${won(e.amount)} 기록을 삭제할까요?`) && ledger.remove(e.id)}
+                      onClick={() => removeEntry(e)}
                     >
                       <Trash2 size={15} />
                     </button>

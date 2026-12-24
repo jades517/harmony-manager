@@ -3,6 +3,7 @@ import { Check, ChevronDown, Plus, Trash2, X } from 'lucide-react';
 import Picker, { Title } from '../components/Picker';
 import MemberTags, { TagLegend } from '../components/MemberTags';
 import { formatDate, monthLabel, shiftMonth, sum, thisMonth, today, won } from '../lib/format';
+import Popup from '../lib/popup';
 import { STATUS, inRoster, isValid } from '../lib/stats';
 
 const FILTERS = ['전체', '미납', '납부'];
@@ -40,13 +41,20 @@ function MonthlyDues({ me, members, payments }) {
   const collected = sum(paid, (m) => paidOf(m.id).amount);
   const shown = roster.filter((m) => filter === '전체' || (filter === '납부') === Boolean(paidOf(m.id)));
 
-  const toggle = (member) => {
+  const toggle = async (member) => {
     const payment = paidOf(member.id);
     if (!payment) {
       payments.insert({ member_id: member.id, month, amount: member.monthly_fee, paid_on: today() });
-    } else if (confirm(`${member.name}님의 ${monthLabel(month)} 납부 기록을 취소할까요?`)) {
-      payments.remove(payment.id);
+      return;
     }
+    const ok = await Popup.confirm({
+      title: '납부 기록을 취소할까요?',
+      message: `${member.name}님 · ${monthLabel(month)}`,
+      okText: '납부 취소',
+      cancelText: '닫기',
+      danger: true,
+    });
+    if (ok) payments.remove(payment.id);
   };
 
   return (
@@ -176,6 +184,13 @@ function ExtraCharges({ me, members, activeMembers, charges, chargeMembers }) {
   const [creating, setCreating] = useState(false);
   const [openId, setOpenId] = useState(null);
 
+  const removeCharge = async (charge) => {
+    const ok = await Popup.confirm({ title: `'${charge.title}'을(를) 삭제할까요?`, okText: '삭제', danger: true });
+    if (!ok) return;
+    await charges.remove(charge.id);
+    chargeMembers.reload();
+  };
+
   return (
     <>
       <Title eyebrow="EXTRA" title="추가 징수" sub="구장비가 모자랄 때 대상자만 따로 걷는 돈이에요.">
@@ -247,7 +262,7 @@ function ExtraCharges({ me, members, activeMembers, charges, chargeMembers }) {
                       <div className="form-actions">
                         <button
                           className="text-btn muted"
-                          onClick={() => confirm(`'${c.title}'을(를) 삭제할까요?`) && charges.remove(c.id).then(() => chargeMembers.reload())}
+                          onClick={() => removeCharge(c)}
                         >
                           <Trash2 size={14} /> 삭제
                         </button>
@@ -280,7 +295,11 @@ function ChargeForm({ activeMembers, onSave, onCancel }) {
 
   const submit = async (e) => {
     e.preventDefault();
-    if (!picked.size && !confirm('대상자를 아무도 고르지 않았어요. 그래도 만들까요?')) return;
+    if (
+      !picked.size &&
+      !(await Popup.confirm({ title: '대상자를 아무도 고르지 않았어요', message: '그래도 만들까요?', okText: '만들기' }))
+    )
+      return;
     setBusy(true);
     await onSave(
       { title: form.title.trim(), date: form.date, amount: Number(form.amount), memo: form.memo.trim() },

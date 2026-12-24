@@ -5,8 +5,9 @@ import AttendancePage from './pages/AttendancePage';
 import DuesPage from './pages/DuesPage';
 import LedgerPage from './pages/LedgerPage';
 import MembersPage from './pages/MembersPage';
+import PasswordPage from './pages/PasswordPage';
 import useTable from './hooks/useTable';
-import { byName, inRoster, isValid } from './lib/stats';
+import { PASSWORD_TAB, byName, inRoster, isValid } from './lib/stats';
 
 const MEMBER_COLUMNS = 'id, name, monthly_fee, status, plan, memo, role, title, injured, has_login, created_at';
 
@@ -30,6 +31,11 @@ export default function ManagerApp({ auth }) {
     if (next === tab) return;
     window.history.pushState({ tab: next }, '');
     setTabState(next);
+  };
+
+  // 비밀번호 화면을 나가면 보던 화면으로 (이미 뒤로가기로 나갔으면 그대로)
+  const leavePassword = () => {
+    if (window.history.state?.tab === PASSWORD_TAB) window.history.back();
   };
 
   // 명단은 공개된 열만 조회 가능 (아이디·비밀번호 열은 DB에서 막혀 있음)
@@ -85,6 +91,7 @@ export default function ManagerApp({ auth }) {
             {tab === '회비' && <DuesPage {...shared} />}
             {tab === '장부' && <LedgerPage {...shared} />}
             {tab === '회원' && <MembersPage {...shared} />}
+            {tab === PASSWORD_TAB && <PasswordPage me={me} auth={auth} onDone={leavePassword} />}
           </>
         )}
       </main>

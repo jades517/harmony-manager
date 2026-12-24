@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Check, Pencil, Plus, Trash2 } from 'lucide-react';
 import Picker, { Title } from '../components/Picker';
 import { formatDate, today } from '../lib/format';
+import Popup from '../lib/popup';
 import { attendanceRanking, inRoster, isValid, yearsOf } from '../lib/stats';
 import MemberTags from '../components/MemberTags';
 import InlineEdit from '../components/InlineEdit';
@@ -47,8 +48,13 @@ export default function AttendancePage({ me, members, activeMembers, sessions, a
   };
 
   const removeSession = async () => {
-    const msg = `${formatDate(session.date)} 모임을 삭제할까요?${records.length ? ` 출석 기록 ${records.length}명도 같이 지워져요.` : ''}`;
-    if (!confirm(msg)) return;
+    const ok = await Popup.confirm({
+      title: `${formatDate(session.date)} 모임을 삭제할까요?`,
+      message: records.length ? `출석 기록 ${records.length}명도 같이 지워져요.` : '',
+      okText: '삭제',
+      danger: true,
+    });
+    if (!ok) return;
     await sessions.remove(session.id);
     // 연결된 출석 기록은 DB에서 함께 지워지므로 다시 불러옴
     attendance.reload();

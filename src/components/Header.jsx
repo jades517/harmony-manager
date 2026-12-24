@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { CalendarCheck, House, KeyRound, LogOut, ReceiptText, Users, Wallet } from 'lucide-react';
-import { NAV } from '../lib/stats';
+import { NAV, PASSWORD_TAB } from '../lib/stats';
 import { initials } from '../lib/format';
 
 export const NAV_ICONS = { 홈: House, 출석: CalendarCheck, 회비: Wallet, 장부: ReceiptText, 회원: Users };
@@ -8,20 +8,6 @@ export const NAV_ICONS = { 홈: House, 출석: CalendarCheck, 회비: Wallet, �
 // 운영진 직책(회장·부회장·총무)은 권한이 모두 같고 표시만 다름
 export const ROLE_LABEL = { president: '회장', vice_president: '부회장', treasurer: '총무', member: '회원' };
 export const roleClass = (role) => (role === 'member' ? 'member' : 'staff');
-
-// 운영진이 정해 준 비밀번호를 본인이 바꾸기 (간단히 입력창으로)
-async function changePassword(auth) {
-  const oldPassword = prompt('지금 비밀번호');
-  if (!oldPassword) return;
-  const newPassword = prompt('새 비밀번호 (4자 이상)');
-  if (!newPassword) return;
-  if (prompt('새 비밀번호 한 번 더') !== newPassword) {
-    alert('새 비밀번호가 서로 달라요.');
-    return;
-  }
-  const error = await auth.changePassword(oldPassword, newPassword);
-  alert(error ?? '비밀번호를 바꿨어요.');
-}
 
 // 로그인 전(setTab 없음)에는 제목만. 로그인 후 PC는 상단 메뉴, 모바일은 하단 탭바(TabBar)
 export default function Header({ tab, setTab, me, auth }) {
@@ -67,7 +53,10 @@ export default function Header({ tab, setTab, me, auth }) {
                   className="icon-btn"
                   title="비밀번호 변경"
                   aria-label="비밀번호 변경"
-                  onClick={() => changePassword(auth)}
+                  onClick={() => {
+                    setOpen(false);
+                    setTab(PASSWORD_TAB);
+                  }}
                   tabIndex={open ? 0 : -1}
                 >
                   <KeyRound size={16} />
