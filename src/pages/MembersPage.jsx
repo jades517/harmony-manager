@@ -236,7 +236,7 @@ function Segment({ options, value, onChange }) {
   );
 }
 
-function MemberForm({ me, member, membersTable, attendance, payments, chargeMembers, logins, onSaved, onDone }) {
+function MemberForm({ me, member, members, membersTable, attendance, payments, chargeMembers, logins, onSaved, onDone }) {
   const [form, setForm] = useState({
     name: member?.name ?? '',
     monthly_fee: member?.monthly_fee ?? DEFAULT_FEE,
@@ -256,8 +256,12 @@ function MemberForm({ me, member, membersTable, attendance, payments, chargeMemb
   const hasRecords =
     member && [attendance, payments, chargeMembers].some((t) => t.rows.some((r) => r.member_id === member.id));
 
+  // 같은 이름의 다른 회원이 있으면 경고 (아이디와 달리 이름은 중복을 막지 않음)
+  const sameName = members.some((m) => m.id !== member?.id && m.name === form.name.trim());
+
   const submit = async (e) => {
     e.preventDefault();
+    if (sameName && !confirm(`'${form.name.trim()}' 이름의 회원이 이미 있어요. 그래도 저장할까요?`)) return;
     setBusy(true);
     setError('');
     const values = {
@@ -322,6 +326,7 @@ function MemberForm({ me, member, membersTable, attendance, payments, chargeMemb
         <label>
           이름
           <input value={form.name} onChange={set('name')} maxLength={20} required autoFocus />
+          {sameName && <small className="warn">같은 이름의 회원이 이미 있어요</small>}
         </label>
         <label>
           월회비
