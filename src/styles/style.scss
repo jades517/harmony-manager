@@ -1,21 +1,33 @@
-// 하모니 매니저: 남색(네이비) + 노랑(앰버) 팔레트. 훈련기록 사이트(초록)와 구분
-$navy: #24356b;
-$indigo: #4257b2;
-$amber: #f4b740;
-$amber-soft: #fff4d9;
-$lav: #eef1fb;
-$line: #e6e9f2;
-$ink: #1d2340;
-$gray: #77809a;
-$coral: #d9534f;
-$coral-soft: #fdecea;
+// 하모니 매니저 팔레트: 하늘 · 민트 · 분홍 + 진한 남보라 글씨
+$frosted: #7bdff2; // frosted-blue: 주요 버튼
+$icy-aqua: #b2f7ef;
+$mint-cream: #eff7f6;
+$petal: #f7d6e0; // petal-frost
+$blush: #f2b5d4; // blush-pop
+$midnight: #25193b; // 글씨, 감독 배지
+
+// 파생색: 위의 밝은 색은 바탕에만 쓰고(위에는 진한 글씨), 글씨는 진한 톤을 씀
+$avatar-blue: #1a7c93; // 아바타는 흰 글씨라 바탕을 진하게
+$avatar-pink: #b34d86;
+$page: #fafafa; // 페이지 배경: 아주 연한 회색
+$aqua-soft: #dff5f2;
+$ink: $midnight;
+$ink-soft: #463c5a;
+$gray: #5f6277;
+$blue: #1d6a85; // 링크·수입 글씨, 입력창 테두리
+$rose-deep: #b52f66; // 미납·지출·오류 글씨
+$rose-soft: #ffe8f0;
+$sand: #fff0cc;
+$sand-ink: #6b5426;
+$silver: #e2e8e8;
+$line: #dbe9e7;
 $mobile: 700px;
 
 @mixin card {
   background: white;
   border: 1px solid $line;
   border-radius: 16px;
-  box-shadow: 0 4px 16px #1d23400a;
+  box-shadow: 0 4px 16px #25193b0a;
 }
 
 // ── 기본 ──
@@ -24,7 +36,7 @@ $mobile: 700px;
 }
 body {
   margin: 0;
-  background: #fafafa;
+  background: $page;
   color: $ink;
   font-family:
     Pretendard,
@@ -72,7 +84,7 @@ footer {
   text-align: center;
   padding: 50px 0 40px;
   font-size: 11px;
-  color: #a7aec2;
+  color: #84969a;
   letter-spacing: 1px;
 
   @media (max-width: $mobile) {
@@ -105,8 +117,8 @@ footer {
       color: $gray;
 
       &.active {
-        background: $lav;
-        color: $navy;
+        background: $aqua-soft;
+        color: $midnight;
         font-weight: 800;
       }
     }
@@ -124,7 +136,7 @@ footer {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: $navy;
+  color: $midnight;
   font-size: 21px;
   font-weight: 900;
   letter-spacing: -1px;
@@ -138,7 +150,7 @@ footer {
   }
 }
 .brand-icon {
-  background: $amber-soft;
+  background: $aqua-soft;
   border-radius: 12px;
   padding: 8px;
   font-size: 20px;
@@ -159,7 +171,7 @@ footer {
   }
 
   &.open {
-    background: $lav;
+    background: $aqua-soft;
 
     .profile-info {
       max-width: 260px;
@@ -184,7 +196,7 @@ footer {
     padding 0.3s ease;
 
   b {
-    color: $navy;
+    color: $midnight;
   }
   .icon-btn {
     margin-left: 6px;
@@ -197,7 +209,7 @@ footer {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: $navy;
+  background: $avatar-pink;
   color: white;
   font-size: 12px;
   font-weight: 800;
@@ -206,29 +218,29 @@ footer {
     width: 32px;
     height: 32px;
     font-size: 11px;
-    background: $lav;
-    color: $navy;
+    background: $aqua-soft;
+    color: $midnight;
 
-    // 회원 목록: 아바타 색 = 상태 (배지 색과 같음)
+    // 회원 목록: 아바타 색 = 상태 (배지와 같은 계열, 흰 글씨가 보이게 더 진하게)
     &.plan-twice {
-      background: $indigo;
+      background: $avatar-blue;
       color: white;
     }
     &.plan-once {
-      background: #2f9bd6;
+      background: $avatar-pink;
       color: white;
     }
     &.resting {
-      background: #dcf3e6;
-      color: #23784b;
+      background: $sand;
+      color: $sand-ink;
     }
     &.left {
-      background: #eceef3;
+      background: $silver;
       color: $gray;
     }
   }
 }
-// 직책 배지(감독·코치): 진한 남색 바탕에 노랑 글씨로 가장 눈에 띄게
+// 직책 배지(감독·코치): 진한 남보라 바탕에 흰 글씨로 가장 눈에 띄게
 .title-badge {
   font-style: normal;
   font-size: 10px;
@@ -237,12 +249,12 @@ footer {
   border-radius: 6px;
   margin-left: 6px;
   vertical-align: 2px;
-  background: $navy;
-  color: $amber;
+  background: $midnight;
+  color: white;
 
   &.coach {
-    background: #3a4a7e;
-    color: #ffe2a3;
+    background: $icy-aqua;
+    color: $ink;
   }
 }
 // 권한 배지: 상태 배지(유효·휴식, 색 채움)와 헷갈리지 않게 테두리만 있는 작은 배지
@@ -254,15 +266,15 @@ footer {
   border-radius: 6px;
   margin-left: 6px;
   vertical-align: 2px;
-  border: 1px solid #cdd2e1;
+  border: 1px solid #bcd2cf;
   background: white;
   color: $gray;
 
   // 운영진(회장·부회장·총무, 테두리만): 분홍. 상태 배지 색과 겹치지 않게
   &.staff {
-    border-color: #f5b5cc;
-    background: #fff5f9;
-    color: #d6487e;
+    border-color: #efb4cb;
+    background: #fff5f8;
+    color: $rose-deep;
   }
 }
 
@@ -289,14 +301,14 @@ footer {
       gap: 3px;
       padding: 6px 0;
       font-size: 11px;
-      color: #a3aabd;
+      color: #84969a;
 
       &.active {
-        color: $navy;
+        color: $midnight;
         font-weight: 800;
 
         svg {
-          color: $indigo;
+          color: $blue;
         }
       }
     }
@@ -312,7 +324,7 @@ footer {
     font-size: 34px;
     line-height: 1.25;
     margin: 12px 0;
-    color: $navy;
+    color: $midnight;
   }
   p {
     color: $gray;
@@ -334,7 +346,7 @@ footer {
   font-size: 11px;
   letter-spacing: 2px;
   font-weight: 800;
-  color: $indigo;
+  color: $blue;
 }
 .title {
   display: flex;
@@ -363,7 +375,7 @@ footer {
   color: $gray;
 
   b {
-    color: $navy;
+    color: $midnight;
   }
 }
 .hint {
@@ -377,7 +389,7 @@ footer {
 }
 .group-title {
   font-size: 14px;
-  color: $navy;
+  color: $midnight;
   margin: 22px 2px 8px;
 
   small {
@@ -393,19 +405,22 @@ footer {
 .note {
   font-size: 13px;
   line-height: 1.6;
-  color: #4c5677;
-  background: $lav;
+  color: $ink-soft;
+  background: white;
+  box-shadow: inset 0 0 0 1px $line;
   border-radius: 12px;
   padding: 12px 15px;
   margin-top: 18px;
 
   &.warn {
-    background: $amber-soft;
-    color: #7a5a1d;
+    background: $sand;
+    box-shadow: none;
+    color: $sand-ink;
   }
   &.error {
-    background: $coral-soft;
-    color: #9a2f2c;
+    background: $rose-soft;
+    box-shadow: none;
+    color: #962352;
   }
   code {
     font-size: 11px;
@@ -415,12 +430,12 @@ footer {
   }
 }
 .empty {
-  border: 1px dashed #d3d8e6;
+  border: 1px dashed #c6dad7;
   border-radius: 14px;
   padding: 22px;
   text-align: center;
   font-size: 13px;
-  color: #8c94aa;
+  color: #64777b;
   background: white;
 }
 .tag {
@@ -430,7 +445,7 @@ footer {
   padding: 2px 7px;
   border-radius: 20px;
   margin-left: 6px;
-  background: #eceef3;
+  background: $silver;
   color: $gray;
   vertical-align: 2px;
 
@@ -438,25 +453,25 @@ footer {
     display: inline-flex;
     align-items: center;
     gap: 3px;
-    background: $lav;
-    color: $indigo;
+    background: $aqua-soft;
+    color: $blue;
   }
-  // 상태 배지 세트 (사이트 남색·노랑 팔레트에 맞춤)
-  // 유효: 같은 인디고 계열, 주2회가 한 톤만 진하게 / 휴식: 노랑 / 탈퇴: 회색
+  // 상태 배지 세트 (사이트 팔레트에 맞춤)
+  // 유효: 주2회 하늘, 주1회 분홍 / 휴식: 모래색 / 탈퇴: 회색
   &.plan-twice {
-    background: $indigo;
-    color: white;
+    background: $frosted;
+    color: $ink;
   }
   &.plan-once {
-    background: #2f9bd6;
-    color: white;
+    background: $blush;
+    color: $ink;
   }
   &.resting {
-    background: #dcf3e6;
-    color: #23784b;
+    background: $sand;
+    color: $sand-ink;
   }
   &.left {
-    background: #eceef3;
+    background: $silver;
     color: $gray;
   }
   // 부상: 표시용 배지, 주황
@@ -478,14 +493,14 @@ footer {
   }
 }
 .ok {
-  color: $indigo;
+  color: $blue;
 }
 .warn {
-  color: $coral;
+  color: $rose-deep;
 }
 .bar {
   height: 8px;
-  background: $lav;
+  background: $aqua-soft;
   border-radius: 10px;
   overflow: hidden;
   margin-top: 12px;
@@ -493,7 +508,7 @@ footer {
   i {
     display: block;
     height: 100%;
-    background: linear-gradient(90deg, $indigo, $amber);
+    background: linear-gradient(90deg, $frosted, $blush);
     border-radius: inherit;
     transition: width 0.3s;
   }
@@ -508,8 +523,8 @@ footer {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: $navy;
-  color: white;
+  background: $frosted;
+  color: $ink;
   border-radius: 10px;
   padding: 10px 15px;
   font-size: 13px;
@@ -526,16 +541,18 @@ footer {
   align-items: center;
   gap: 5px;
   padding: 9px 13px;
-  background: $lav;
+  background: white;
+  box-shadow: inset 0 0 0 1px $line;
   border-radius: 10px;
-  color: #4c5677;
+  color: $ink-soft;
   font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
 
   &.danger {
-    background: $coral-soft;
-    color: $coral;
+    background: $rose-soft;
+    box-shadow: none;
+    color: $rose-deep;
   }
   &:disabled {
     opacity: 0.5;
@@ -546,7 +563,7 @@ footer {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: $indigo;
+  color: $blue;
   font-size: 13px;
   font-weight: 800;
 
@@ -563,15 +580,15 @@ footer {
   place-items: center;
   padding: 6px;
   border-radius: 8px;
-  color: #9aa1b5;
+  color: #84969a;
 
   &:hover:not(:disabled) {
-    background: $lav;
-    color: $navy;
+    background: $aqua-soft;
+    color: $midnight;
   }
   &.danger:hover:not(:disabled) {
-    background: $coral-soft;
-    color: $coral;
+    background: $rose-soft;
+    color: $rose-deep;
   }
   &:disabled {
     opacity: 0.3;
@@ -580,7 +597,7 @@ footer {
 }
 .segment {
   display: inline-flex;
-  background: $lav;
+  background: $aqua-soft;
   border-radius: 11px;
   padding: 3px;
 
@@ -592,9 +609,9 @@ footer {
 
     &.active {
       background: white;
-      color: $navy;
+      color: $midnight;
       font-weight: 800;
-      box-shadow: 0 1px 4px #1d23401a;
+      box-shadow: 0 1px 4px #25193b1a;
     }
   }
   &.small button {
@@ -634,7 +651,7 @@ footer {
   margin-bottom: 14px;
 
   &.editing {
-    border: 1.5px solid $amber;
+    border: 1.5px solid $blush;
     box-shadow: none;
     margin: 6px;
   }
@@ -672,7 +689,7 @@ footer {
     gap: 6px;
     font-size: 12px;
     font-weight: 700;
-    color: #5b6483;
+    color: $ink-soft;
   }
   .field {
     align-items: flex-start;
@@ -693,7 +710,7 @@ footer {
       input {
         width: 18px;
         height: 18px;
-        accent-color: $navy;
+        accent-color: $midnight;
       }
       small {
         font-weight: 400;
@@ -704,7 +721,7 @@ footer {
   input:not([type="checkbox"]),
   select,
   textarea {
-    border: 1px solid #dde1ec;
+    border: 1px solid #d2e3e0;
     border-radius: 9px;
     padding: 10px 11px;
     font-size: 14px;
@@ -713,8 +730,8 @@ footer {
     width: 100%;
 
     &:focus {
-      outline: 2px solid #c9d1f2;
-      border-color: $indigo;
+      outline: 2px solid $icy-aqua;
+      border-color: $blue;
     }
   }
 }
@@ -740,10 +757,10 @@ footer {
   display: grid;
   gap: 10px;
   margin: 0;
-  border: 1px dashed #d3d8e6;
+  border: 1px dashed #c6dad7;
   border-radius: 12px;
   padding: 12px 14px 14px;
-  background: #fafbfe;
+  background: $mint-cream;
 
   legend {
     display: flex;
@@ -752,7 +769,7 @@ footer {
     padding: 0 6px;
     font-size: 12px;
     font-weight: 800;
-    color: $navy;
+    color: $midnight;
   }
   > small {
     font-size: 11px;
@@ -787,14 +804,14 @@ footer {
   margin: 0;
   font-size: 13px;
   line-height: 1.5;
-  color: $indigo;
-  background: $lav;
+  color: $blue;
+  background: $aqua-soft;
   border-radius: 9px;
   padding: 10px 12px;
 
   &.error {
-    color: #9a2f2c;
-    background: $coral-soft;
+    color: #962352;
+    background: $rose-soft;
   }
 }
 
@@ -803,15 +820,15 @@ footer {
   margin-top: 24px;
   border-radius: 22px;
   padding: 30px 32px;
-  color: white;
+  color: $ink;
   background:
-    radial-gradient(circle at 92% 10%, #f4b74055 0, transparent 40%),
-    linear-gradient(120deg, #1a2652 0%, $navy 45%, $indigo 100%);
+    radial-gradient(circle at 92% 10%, #ffffff99 0, transparent 40%),
+    linear-gradient(120deg, $frosted 0%, $icy-aqua 45%, $petal 100%);
   position: relative;
   overflow: hidden;
 
   .eyebrow {
-    color: $amber;
+    color: $ink;
   }
   &.compact {
     margin-top: 0;
@@ -826,7 +843,7 @@ footer {
 .hero-label {
   margin: 10px 0 2px;
   font-size: 13px;
-  color: #c9d1f2;
+  color: $ink-soft;
 
   .compact & {
     margin-top: 0;
@@ -847,7 +864,7 @@ footer {
   align-items: center;
   gap: 4px;
   margin-top: 18px;
-  background: $amber;
+  background: white;
   color: $ink;
   border-radius: 10px;
   padding: 9px 14px;
@@ -860,11 +877,11 @@ footer {
   gap: 10px;
   margin: 18px 0 0;
   padding-top: 16px;
-  border-top: 1px solid #ffffff26;
+  border-top: 1px solid #25193b26;
 
   dt {
     font-size: 11px;
-    color: #c9d1f2;
+    color: $ink-soft;
   }
   dd {
     margin: 4px 0 0;
@@ -897,7 +914,7 @@ footer {
     display: block;
     font-size: 26px;
     margin-top: 6px;
-    color: $navy;
+    color: $midnight;
 
     small {
       font-size: 14px;
@@ -964,8 +981,8 @@ footer {
     width: 44px;
     height: 44px;
     border-radius: 12px;
-    background: $lav;
-    color: $navy;
+    background: $aqua-soft;
+    color: $midnight;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -983,20 +1000,20 @@ footer {
   .dday {
     font-size: 12px;
     font-weight: 800;
-    color: $indigo;
+    color: $blue;
     white-space: nowrap;
   }
   &.today {
     .day {
-      background: $navy;
-      color: white;
+      background: $petal;
+      color: $ink;
 
       small {
-        color: #c9d1f2;
+        color: $ink;
       }
     }
     .dday {
-      color: #d6487e;
+      color: $rose-deep;
     }
   }
 }
@@ -1011,19 +1028,19 @@ footer {
   input {
     flex: 1;
     min-width: 0;
-    border: 1px solid $indigo;
+    border: 1px solid $blue;
     border-radius: 8px;
     padding: 7px 10px;
     font-size: 13px;
-    outline: 2px solid #c9d1f2;
+    outline: 2px solid $icy-aqua;
   }
   .save {
-    background: $navy;
-    color: white;
+    background: $frosted;
+    color: $ink;
 
     &:hover:not(:disabled) {
-      background: $indigo;
-      color: white;
+      background: $icy-aqua;
+      color: $ink;
     }
   }
 }
@@ -1033,7 +1050,7 @@ footer {
   gap: 2px;
   margin: 4px 0 0;
   font-size: 13px;
-  color: #4c5677;
+  color: $ink-soft;
 }
 // ── 목록 ──
 .list {
@@ -1050,10 +1067,10 @@ footer {
   padding: 13px 16px;
 
   & + & {
-    border-top: 1px solid #f0f2f7;
+    border-top: 1px solid #eaf2f1;
   }
   &.me {
-    background: #fffbf0;
+    background: #f3fbfa;
   }
   .row-main {
     flex: 1;
@@ -1084,10 +1101,10 @@ footer {
   white-space: nowrap;
 
   &.income {
-    color: $indigo;
+    color: $blue;
   }
   &.expense {
-    color: $coral;
+    color: $rose-deep;
   }
 }
 .ranking {
@@ -1095,7 +1112,7 @@ footer {
     width: 28px;
     text-align: center;
     font-weight: 900;
-    color: #a3aabd;
+    color: #84969a;
     font-size: 15px;
   }
   .count {
@@ -1118,12 +1135,12 @@ footer {
   white-space: nowrap;
 
   &.ok {
-    background: $lav;
-    color: $indigo;
+    background: $aqua-soft;
+    color: $blue;
   }
   &.warn {
-    background: $coral-soft;
-    color: $coral;
+    background: $rose-soft;
+    color: $rose-deep;
   }
 }
 .pay-btn {
@@ -1136,13 +1153,13 @@ footer {
   border-radius: 10px;
   font-size: 13px;
   font-weight: 800;
-  background: $coral-soft;
-  color: $coral;
+  background: $rose-soft;
+  color: $rose-deep;
   white-space: nowrap;
 
   &.on {
-    background: $navy;
-    color: white;
+    background: $frosted;
+    color: $ink;
   }
 }
 
@@ -1178,12 +1195,12 @@ footer {
     font-weight: 500;
   }
   &.active {
-    background: $navy;
-    border-color: $navy;
-    color: white;
+    background: $frosted;
+    border-color: $frosted;
+    color: $ink;
 
     small {
-      color: #c9d1f2;
+      color: $ink-soft;
     }
   }
   &.static {
@@ -1248,21 +1265,22 @@ footer {
     width: 20px;
     height: 20px;
     border-radius: 6px;
-    border: 1.5px solid #cdd2e1;
+    border: 1.5px solid #bcd2cf;
     color: white;
   }
   &.on {
-    background: $lav;
-    border-color: $indigo;
-    color: $navy;
+    background: $aqua-soft;
+    border-color: $frosted;
+    color: $midnight;
 
     .box {
-      background: $indigo;
-      border-color: $indigo;
+      background: $frosted;
+      border-color: $frosted;
+      color: $ink;
     }
   }
   &.me {
-    box-shadow: inset 0 0 0 1.5px $amber;
+    box-shadow: inset 0 0 0 1.5px $blush;
   }
   &:disabled {
     cursor: default;
@@ -1324,7 +1342,7 @@ footer {
   td {
     padding: 10px 8px;
     text-align: center;
-    border-bottom: 1px solid #f0f2f7;
+    border-bottom: 1px solid #eaf2f1;
     white-space: nowrap;
   }
   thead th {
@@ -1340,11 +1358,11 @@ footer {
     padding-left: 16px;
   }
   td {
-    color: $indigo;
+    color: $blue;
   }
   tr.me th,
   tr.me td {
-    background: #fffbf0;
+    background: #f3fbfa;
   }
 }
 .charge-list {
@@ -1381,13 +1399,13 @@ footer {
     }
   }
   .chevron {
-    color: #a3aabd;
+    color: #84969a;
     transition: transform 0.2s;
   }
 }
 .charge-body {
   padding: 4px 16px 16px;
-  border-top: 1px solid #f0f2f7;
+  border-top: 1px solid #eaf2f1;
 
   .check-grid {
     margin-top: 12px;
@@ -1403,9 +1421,9 @@ footer {
   gap: 10px;
   flex-wrap: wrap;
   font-size: 13px;
-  color: #5b6483;
+  color: $ink-soft;
 
   b {
-    color: $navy;
+    color: $midnight;
   }
 }
