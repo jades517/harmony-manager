@@ -5,7 +5,7 @@ import MemberTags, { TagLegend, statusClass, statusTitle } from '../components/M
 import { ROLE_LABEL, roleClass } from '../components/Header';
 import { initials, won } from '../lib/format';
 import Popup from '../lib/popup';
-import { PLAN, PLAN_FEE, STATUS, TITLE } from '../lib/stats';
+import { PLAN, PLAN_FEE, STATUS, TITLE, inRoster } from '../lib/stats';
 import { supabase } from '../lib/supabase';
 
 const DEFAULT_FEE = PLAN_FEE.twice;
@@ -124,7 +124,8 @@ function BulkAdd({ me, members, membersTable, onSaved, onDone }) {
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState(null);
 
-  const existing = new Set(members.map((m) => m.name));
+  // 탈퇴한 회원과는 이름이 같아도 됨
+  const existing = new Set(members.filter(inRoster).map((m) => m.name));
   const lines = text
     .split('\n')
     .map((line) => line.split(/[,\t]/).map((x) => x.trim()))
@@ -257,8 +258,9 @@ function MemberForm({ me, member, members, membersTable, attendance, payments, c
   const hasRecords =
     member && [attendance, payments, chargeMembers].some((t) => t.rows.some((r) => r.member_id === member.id));
 
-  // 같은 이름의 다른 회원이 있으면 경고 (아이디와 달리 이름은 중복을 막지 않음)
-  const sameName = members.some((m) => m.id !== member?.id && m.name === form.name.trim());
+  // 같은 이름의 다른 회원(탈퇴 제외)이 있으면 경고 (아이디와 달리 이름은 중복을 막지 않음)
+  // 저장 중에는 방금 추가된 본인이 명단에 들어오므로 비교하지 않음
+  const sameName = !busy && members.some((m) => inRoster(m) && m.id !== member?.id && m.name === form.name.trim());
 
   const submit = async (e) => {
     e.preventDefault();
