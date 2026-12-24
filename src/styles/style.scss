@@ -126,6 +126,7 @@ footer {
 
   @media (max-width: $mobile) {
     height: 60px;
+    gap: 8px;
 
     nav {
       display: none;
@@ -141,6 +142,7 @@ footer {
   font-weight: 900;
   letter-spacing: -1px;
   text-align: left;
+  white-space: nowrap; // 좁은 화면에서 제목이 두 줄로 깨지지 않게
 
   small {
     display: block;
@@ -148,12 +150,6 @@ footer {
     letter-spacing: 2px;
     color: $gray;
   }
-}
-.brand-icon {
-  background: $aqua-soft;
-  border-radius: 12px;
-  padding: 8px;
-  font-size: 20px;
 }
 .profile {
   display: flex;
@@ -174,9 +170,9 @@ footer {
     background: $aqua-soft;
 
     .profile-info {
-      max-width: 260px;
+      max-width: 80px;
       opacity: 1;
-      padding: 0 8px 0 10px;
+      padding: 0 6px;
     }
   }
 }
@@ -194,13 +190,6 @@ footer {
     max-width 0.3s ease,
     opacity 0.2s,
     padding 0.3s ease;
-
-  b {
-    color: $midnight;
-  }
-  .icon-btn {
-    margin-left: 6px;
-  }
 }
 .avatar {
   flex-shrink: 0;
